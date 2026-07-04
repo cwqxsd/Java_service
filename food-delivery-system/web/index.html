@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 美食外卖系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">🍕 美食外卖</div>
+            <nav class="nav" id="navLinks">
+                <a href="#home" class="nav-link" onclick="showPage('home')">🏠 首页</a>
+                <a href="#menu" class="nav-link" onclick="showPage('menu')">🍽️ 点餐</a>
+                <a href="#cart" class="nav-link" onclick="showPage('cart')">🛒 购物车 <span class="badge" id="cartBadge" style="display:none">0</span></a>
+                <a href="#orders" class="nav-link" onclick="showPage('orders')">📋 订单</a>
+            </nav>
+            <div class="user-area">
+                <span id="userInfo" style="display:none">👤 <span id="displayName"></span></span>
+                <button id="logoutBtn" style="display:none" onclick="logout()" class="btn btn-sm">退出</button>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <div id="page-auth" class="page">
+            <div class="auth-container">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('login')">🔑 登录</button>
+                    <button class="tab" onclick="switchTab('register')">📝 注册</button>
+                </div>
+                <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                    <h2>欢迎回来 👋</h2>
+                    <div class="form-group"><label>用户名</label><input type="text" id="loginUsername" required placeholder="请输入用户名"></div>
+                    <div class="form-group"><label>密码</label><input type="password" id="loginPassword" required placeholder="请输入密码"></div>
+                    <button type="submit" class="btn btn-primary btn-full">登 录</button>
+                </form>
+                <form id="registerForm" class="auth-form" style="display:none" onsubmit="handleRegister(event)">
+                    <h2>创建账号 🎉</h2>
+                    <div class="form-group"><label>用户名</label><input type="text" id="regUsername" required placeholder="请输入用户名"></div>
+                    <div class="form-group"><label>密码</label><input type="password" id="regPassword" required placeholder="至少6位密码"></div>
+                    <div class="form-group"><label>确认密码</label><input type="password" id="regConfirm" required placeholder="再次输入密码"></div>
+                    <div class="form-group"><label>手机号</label><input type="text" id="regPhone" required placeholder="请输入手机号"></div>
+                    <div class="form-group"><label>送餐地址</label><input type="text" id="regAddress" required placeholder="请输入送餐地址"></div>
+                    <button type="submit" class="btn btn-primary btn-full">注 册</button>
+                </form>
+            </div>
+        </div>
+        <div id="page-home" class="page" style="display:none">
+            <div class="hero">
+                <h1>🍕 美食外卖，即刻送达</h1>
+                <p>精选美食，品质保证，30分钟极速送达！</p>
+                <button class="btn btn-primary" onclick="showPage('menu')">立即点餐 →</button>
+            </div>
+            <div class="features">
+                <div class="feature-card">🕐 30分钟送达</div>
+                <div class="feature-card">🍜 精选美食</div>
+                <div class="feature-card">💯 品质保证</div>
+                <div class="feature-card">🚀 极速配送</div>
+            </div>
+        </div>
+        <div id="page-menu" class="page" style="display:none">
+            <div class="menu-controls">
+                <input type="text" id="searchInput" placeholder="🔍 搜索美食..." oninput="filterFoods()">
+                <select id="categoryFilter" onchange="filterFoods()"><option value="">全部分类</option></select>
+            </div>
+            <div class="food-grid" id="foodGrid"></div>
+        </div>
+        <div id="page-cart" class="page" style="display:none">
+            <h2>🛒 我的购物车</h2>
+            <div id="cartContent"><p class="empty-cart">购物车是空的 😴</p></div>
+            <div class="cart-total" id="cartTotal" style="display:none">
+                <div class="total-row"><span>配送费</span><span id="deliveryFee">¥0.00</span></div>
+                <div class="total-row final"><span>合计</span><span id="finalTotal">¥0.00</span></div>
+                <button class="btn btn-primary btn-full" onclick="showPayModal()">去结算 💰</button>
+            </div>
+        </div>
+        <div id="page-orders" class="page" style="display:none">
+            <h2>📋 我的订单</h2>
+            <div id="ordersList"><p class="empty-cart">暂无订单记录</p></div>
+        </div>
+    </main>
+    <div class="modal-overlay" id="payModal">
+        <div class="modal">
+            <h3>选择支付方式</h3>
+            <div class="pay-options">
+                <button class="pay-option" onclick="doPay('wechat')"><span class="pay-icon">💚</span><span>微信支付</span></button>
+                <button class="pay-option" onclick="doPay('alipay')"><span class="pay-icon">💙</span><span>支付宝</span></button>
+                <button class="pay-option" onclick="doPay('bank')"><span class="pay-icon">💳</span><span>银行卡</span></button>
+            </div>
+            <button class="btn btn-outline btn-full" onclick="closePayModal()">取消</button>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

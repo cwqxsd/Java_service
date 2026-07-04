@@ -1,0 +1,123 @@
+"<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算支付 - 美食外卖系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="/food" class="logo">🍕 美食外卖</a>
+        <div class="nav-right">
+            <a href="/food" class="nav-link">菜单</a>
+            <a href="/cart" class="nav-link">
+                🛒 购物车 <span class="badge" th:text="${itemCount}">0</span>
+            </a>
+            <a href="/order/history" class="nav-link">📋 订单</a>
+            <span class="nav-user">👤 <span th:text="${user.username}">用户</span></span>
+            <a href="/logout" class="btn btn-sm btn-outline">退出</a>
+        </div>
+    </div>
+</nav>
+
+<div th:if="${error}" class="toast toast-error" id="toast">
+    <span th:text="${error}"></span>
+    <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+</div>
+
+<main class="container" style="margin-top: 24px; margin-bottom: 40px;">
+
+    <h2 style="margin-bottom: 16px;">💰 确认订单 & 支付</h2>
+
+    <div class="card" style="margin-bottom: 16px;">
+        <h3 style="margin-bottom: 8px;">📍 配送信息</h3>
+        <p><strong>收货人：</strong><span th:text="${user.username}">用户</span></p>
+        <p><strong>联系电话：</strong><span th:text="${user.phone}">电话</span></p>
+        <p><strong>送餐地址：</strong><span th:text="${user.address}">地址</span></p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+        <h3 style="margin-bottom: 8px;">🛒 订单商品</h3>
+        <table class="cart-table">
+            <thead>
+                <tr><th>菜品</th><th>数量</th><th>小计</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cartItems}">
+                    <td th:text="${item.foodItem.name}">菜品</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td style="color:#ff6b35;" th:text="'¥' + ${item.subtotal}">¥0.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align:right; margin-top:12px;">
+            <p>商品金额: <strong>¥<span th:text="${#numbers.formatDecimal(totalPrice,1,2)}">0.00</span></strong></p>
+            <p>配送费:
+                <span th:if="${deliveryFee==0}" style="color:#28a745;">🎉 免配送费</span>
+                <strong th:if="${deliveryFee>0}">¥<span th:text="${deliveryFee}">5.00</span></strong>
+            </p>
+            <hr style="margin: 8px 0; border-top: 1px dashed #ddd;">
+            <p style="font-size: 22px; font-weight: bold; color: #ff6b35;">
+                应付: ¥<span th:text="${#numbers.formatDecimal(finalAmount,1,2)}">0.00</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 支付方式 -->
+    <div class="card">
+        <h3 style="margin-bottom: 12px;">💳 选择支付方式</h3>
+        <form action="/order/pay" method="post" id="payForm">
+            <div class="payment-methods">
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="wechat" id="wechat" checked>
+                    <label for="wechat">💚 微信支付</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="alipay" id="alipay">
+                    <label for="alipay">💙 支付宝</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="bankcard" id="bankcard">
+                    <label for="bankcard">💳 银行卡</label>
+                </div>
+            </div>
+
+            <!-- 银行卡号输入 -->
+            <div class="form-group" id="cardNumberGroup" style="display: none;">
+                <label>银行卡号</label>
+                <input type="text" name="cardNumber" placeholder="请输入银行卡号">
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <a href="/cart" class="btn btn-outline" style="color:#666; border-color:#ccc;">← 返回购物车</a>
+                <button type="submit" class="btn btn-primary btn-lg" style="flex:1;">✅ 确认支付</button>
+            </div>
+        </form>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2024 美食外卖系统 | 用心做好每一餐 ❤️</p>
+</footer>
+
+<script>
+    // 支付方式切换显示银行卡输入
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const cardGroup = document.getElementById('cardNumberGroup');
+            cardGroup.style.display = this.value === 'bankcard' ? 'block' : 'none';
+        });
+    });
+
+    setTimeout(() => {
+        const toast = document.getElementById('toast');
+        if (toast) toast.style.display = 'none';
+    }, 3000);
+</script>
+
+</body>
+</html>"

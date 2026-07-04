@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - 美食外卖系统'">美食外卖系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <th:block th:replace="${extraHead} ?: ~{}"></th:block>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="container">
+        <a href="/food" class="logo">🍕 美食外卖</a>
+        <div class="nav-right" th:if="${user != null}">
+            <a href="/food" class="nav-link">菜单</a>
+            <a href="/cart" class="nav-link">
+                🛒 购物车 <span class="badge" id="cartCount" th:text="${itemCount}">0</span>
+            </a>
+            <a href="/order/history" class="nav-link">📋 订单</a>
+            <span class="nav-user">👤 <span th:text="${user.username}">用户</span></span>
+            <a href="/logout" class="btn btn-sm btn-outline">退出</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 消息提示 -->
+<div th:if="${msg}" class="toast toast-success" id="toast">
+    <span th:text="${msg}">消息</span>
+    <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+</div>
+<div th:if="${error}" class="toast toast-error" id="toast">
+    <span th:text="${error}">错误</span>
+    <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+</div>
+
+<!-- 主要内容 -->
+<main class="container">
+    <th:block th:replace="~{::content}"></th:block>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2024 美食外卖系统 | 用心做好每一餐 ❤️</p>
+    </div>
+</footer>
+
+<script>
+    // 自动隐藏提示消息
+    setTimeout(() => {
+        const toast = document.getElementById('toast');
+        if (toast) toast.style.display = 'none';
+    }, 3000);
+</script>
+<th:block th:replace="${extraScripts} ?: ~{}"></th:block>
+
+</body>
+</html>

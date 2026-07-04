@@ -1,0 +1,22 @@
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+
+# Maven
+target/
+
+# Gradle
+.gradle/
+build/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

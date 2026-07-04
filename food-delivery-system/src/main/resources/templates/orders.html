@@ -1,0 +1,82 @@
+"<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单历史 - 美食外卖系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="/food" class="logo">🍕 美食外卖</a>
+        <div class="nav-right">
+            <a href="/food" class="nav-link">菜单</a>
+            <a href="/cart" class="nav-link">
+                🛒 购物车 <span class="badge" id="cartBadge" th:text="${itemCount}">0</span>
+            </a>
+            <a href="/order/history" class="nav-link">📋 订单</a>
+            <span class="nav-user">👤 <span th:text="${user.username}">用户</span></span>
+            <a href="/logout" class="btn btn-sm btn-outline">退出</a>
+        </div>
+    </div>
+</nav>
+
+<div th:if="${msg}" class="toast toast-success" id="toast">
+    <span th:text="${msg}"></span>
+    <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+</div>
+<div th:if="${error}" class="toast toast-error" id="toast">
+    <span th:text="${error}"></span>
+    <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+</div>
+
+<main class="container" style="margin-top: 24px; margin-bottom: 40px;">
+
+    <h2 style="margin-bottom: 16px;">📋 我的订单</h2>
+
+    <!-- 无订单 -->
+    <div class="cart-empty" th:if="${orders.isEmpty()}">
+        <p style="font-size: 64px;">📭</p>
+        <p style="font-size: 18px; margin: 12px 0;">暂无订单记录</p>
+        <a href="/food" class="btn btn-primary">去点餐 →</a>
+    </div>
+
+    <!-- 订单列表 -->
+    <div th:each="order : ${orders}" class="order-card">
+        <div class="order-header">
+            <span class="order-id">📦 订单号: <span th:text="${order.orderId}">FDxxx</span></span>
+            <span class="order-status" th:text="${order.status}">已支付</span>
+        </div>
+        <div style="font-size: 14px; color: #666; margin-bottom: 8px;">
+            <span>支付方式: <span th:text="${order.paymentMethod}">微信支付</span></span>
+            <span style="margin-left: 16px;">下单时间: <span th:text="${#dates.format(order.orderTime, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01 00:00:00</span></span>
+        </div>
+        <table style="width:100%; font-size: 13px; border-collapse: collapse;">
+            <tr th:each="item : ${order.items}" style="border-bottom: 1px solid #f5f5f5;">
+                <td style="padding: 6px 0;" th:text="${item.foodItem.name}">菜品</td>
+                <td style="padding: 6px 0; color:#999;" th:text="'x' + ${item.quantity}">x1</td>
+                <td style="padding: 6px 0; text-align: right; color: #ff6b35;" th:text="'¥' + ${item.subtotal}">¥0.00</td>
+            </tr>
+        </table>
+        <div style="text-align: right; margin-top: 8px; font-size: 16px; font-weight: bold; color: #ff6b35;">
+            合计: ¥<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2024 美食外卖系统 | 用心做好每一餐 ❤️</p>
+</footer>
+
+<script>
+    setTimeout(() => {
+        const toast = document.getElementById('toast');
+        if (toast) toast.style.display = 'none';
+    }, 3000);
+</script>
+
+</body>
+</html>"
